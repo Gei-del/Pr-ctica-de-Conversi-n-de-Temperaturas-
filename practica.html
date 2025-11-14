@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+</head>
+<body>
+    <h1>Conversor de Temperatura</h1>
+
+    <label for="tempInput">Ingresa temperatura en grados Celsius:</label>
+    <input type="text" id="tempInput">
+    <button onclick="convertirTemperatura()">Convertir</button>
+
+    <h2>Resultados:</h2>
+    <p id="resultadoKelvin"></p>
+    <p id="resultadoFahrenheit"></p>
+
+    <script>
+        function convertirTemperatura() {
+            let tempC = document.getElementById("tempInput").value;
+
+            // Validación: verificar si es número
+            if (isNaN(tempC) || tempC.trim() === "") {
+                alert("Error: debes ingresar un valor numérico.");
+                console.error("Entrada inválida: no es un número.");
+                return;
+            }
+
+            // Convertir a número
+            tempC = Number(tempC);
+
+            // Fórmulas
+            const kelvin = tempC + 273.15;
+            const fahrenheit = (tempC * 9/5) + 32;
+
+            // Mostrar resultados en DOM
+            document.getElementById("resultadoKelvin").textContent =
+                `Grados Kelvin: ${kelvin.toFixed(2)}`;
+
+            document.getElementById("resultadoFahrenheit").textContent =
+                `Grados Fahrenheit: ${fahrenheit.toFixed(2)}`;
+
+            // Mostrar resultados en consola
+            console.log(`Grados Kelvin: ${kelvin.toFixed(2)}`);
+            console.log(`Grados Fahrenheit: ${fahrenheit.toFixed(2)}`);
+        }
+    </script>
+</body>
+</html>
